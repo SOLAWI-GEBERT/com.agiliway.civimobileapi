@@ -491,14 +491,20 @@ function civimobileapi_civicrm_pre($op, $objectName, $id, &$params) {
  * @param $context
  */
 function civimobileapi_civicrm_tabset($tabsetName, &$tabs, $context) {
-  if ($tabsetName == 'civicrm/contact/view' && !empty($context['contact_id'])) {
-    if (CRM_Contact_BAO_Contact::getContactType($context['contact_id']) == 'Individual' &&
-       (CRM_Core_Permission::check('administer CiviCRM') || CRM_Core_Session::singleton()->getLoggedInContactID() == $context['contact_id'])
+  if ($tabsetName === 'civicrm/contact/view') {
+    $cid = $context['contact_id'];
+    $contactType = $context['contact_type'] ?? ($cid ? CRM_Contact_BAO_Contact::getContactType($cid) : NULL);
+    // If hook is called from ContactLayout extension, $cid and $contactType will be null
+    if (
+      (!$contactType || $contactType === 'Individual') &&
+      (!$cid || CRM_Core_Permission::check('administer CiviCRM') || CRM_Core_Session::getLoggedInContactID() == $cid)
     ) {
       $tabs[] = [
         'id' => 'civimobile',
-        'url' => CRM_Utils_System::url('civicrm/civimobile/dashboard', 'reset=1&cid=' . $context['contact_id']),
+        'url' => CRM_Utils_System::url('civicrm/civimobile/dashboard', 'reset=1&cid=' . $cid),
         'title' => E::ts('CiviMobile'),
+        'icon' => 'crm-i fa-mobile',
+        'contact_type' => ['Individual'],
         'weight' => 99,
       ];
     }
