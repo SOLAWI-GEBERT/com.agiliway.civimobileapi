@@ -712,7 +712,7 @@ function civimobileapi_civicrm_buildForm($formName, &$form) {
     $elementName = 'send_receipt';
     if ($form->elementExists($elementName)) {
       $element = $form->getElement($elementName);
-      $element->setValue(1);
+      $element->setValue(0);
     }
   }
 
