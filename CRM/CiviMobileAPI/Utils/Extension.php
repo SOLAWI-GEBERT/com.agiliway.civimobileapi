@@ -153,7 +153,8 @@ class CRM_CiviMobileAPI_Utils_Extension {
   public static function isAllowCmsRegistration() {
     $config = CRM_Core_Config::singleton();
 
-    return (bool) $config->userSystem->isUserRegistrationPermitted() ? 1 : 0;
+    return (int)($config->userSystem->isUserRegistrationPermitted()
+      && Civi::settings()->get('civimobile_is_allow_registration'));
   }
 
   /**
@@ -247,6 +248,13 @@ class CRM_CiviMobileAPI_Utils_Extension {
    */
   public static function isCurlExtensionEnabled() {
     return in_array('curl', get_loaded_extensions());
+  }
+  
+  /**
+   * Is Time Tracker extension enabled
+   */
+  public static function isTimeTrackerExtensionEnabled() {
+    return CRM_CiviMobileAPI_Utils_TimeTracker::isTimeTrackerInstalled() ? 1 : 0;
   }
 
   /**
