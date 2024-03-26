@@ -537,28 +537,28 @@ function civimobileapi_civicrm_permission(&$permissionList) {
   $permissionsPrefix = 'CiviCRM : ';
 
   $permissionList[CRM_CiviMobileAPI_Utils_Permission::CAN_CHECK_IN_ON_EVENT] = [
-    $permissionsPrefix . CRM_CiviMobileAPI_Utils_Permission::CAN_CHECK_IN_ON_EVENT,
-    E::ts("It means User can only update Participant status to 'Registered' or 'Attended'. Uses by QR Code."),
+    'label' => $permissionsPrefix . CRM_CiviMobileAPI_Utils_Permission::CAN_CHECK_IN_ON_EVENT,
+    'description' => E::ts("It means User can only update Participant status to 'Registered' or 'Attended'. Uses by QR Code."),
   ];
 
   $permissionList['view Agenda'] = [
-    $permissionsPrefix . 'view Agenda',
-    E::ts("View Agenda."),
+    'label' => $permissionsPrefix . 'view Agenda',
+    'description' => E::ts("View Agenda."),
   ];
 
   $permissionList['see tags'] = [
-    $permissionsPrefix . 'see tags',
-    E::ts("It means the User can see the tags he belongs to."),
+    'label' => $permissionsPrefix . 'see tags',
+    'description' => E::ts("It means the User can see the tags he belongs to."),
   ];
 
   $permissionList['see groups'] = [
-    $permissionsPrefix . 'see groups',
-    E::ts("It means the User can see the groups he belongs to"),
+    'label' => $permissionsPrefix . 'see groups',
+    'description' => E::ts("It means the User can see the groups he belongs to"),
   ];
 
   $permissionList['CiviMobile backend access'] = [
-    $permissionsPrefix . 'CiviMobile backend access',
-    E::ts("test"),
+    'label' => $permissionsPrefix . 'CiviMobile backend access',
+    'description' => E::ts("test"),
   ];
 
 }
