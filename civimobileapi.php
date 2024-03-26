@@ -22,15 +22,6 @@ function civimobileapi_civicrm_config(&$config) {
 }
 
 /**
- * Implements hook_civicrm_xmlMenu().
- *
- * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_xmlMenu
- */
-function civimobileapi_civicrm_xmlMenu(&$files) {
-  _civimobileapi_civix_civicrm_xmlMenu($files);
-}
-
-/**
  * Implements hook_civicrm_install().
  *
  * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_install
@@ -40,97 +31,12 @@ function civimobileapi_civicrm_install() {
 }
 
 /**
- * Implements hook_civicrm_postInstall().
- *
- * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_postInstall
- */
-function civimobileapi_civicrm_postInstall() {
-  _civimobileapi_civix_civicrm_postInstall();
-}
-
-/**
- * Implements hook_civicrm_uninstall().
- *
- * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_uninstall
- */
-function civimobileapi_civicrm_uninstall() {
-  _civimobileapi_civix_civicrm_uninstall();
-}
-
-/**
  * Implements hook_civicrm_enable().
  *
  * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_enable
  */
 function civimobileapi_civicrm_enable() {
   _civimobileapi_civix_civicrm_enable();
-}
-
-/**
- * Implements hook_civicrm_disable().
- *
- * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_disable
- */
-function civimobileapi_civicrm_disable() {
-  _civimobileapi_civix_civicrm_disable();
-}
-
-/**
- * Implements hook_civicrm_upgrade().
- *
- * @link http://wiki.civicrm.org/confluence/display/CR
- *   MDOC/hook_civicrm_upgrade
- */
-function civimobileapi_civicrm_upgrade($op, CRM_Queue_Queue $queue = NULL) {
-  return _civimobileapi_civix_civicrm_upgrade($op, $queue);
-}
-
-/**
- * Implements hook_civicrm_managed().
- *
- * Generate a list of entities to create/deactivate/delete when this module
- * is installed, disabled, uninstalled.
- *
- * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_managed
- */
-function civimobileapi_civicrm_managed(&$entities) {
-  _civimobileapi_civix_civicrm_managed($entities);
-}
-
-/**
- * Implements hook_civicrm_caseTypes().
- *
- * Generate a list of case-types.
- *
- * Note: This hook only runs in CiviCRM 4.4+.
- *
- * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_caseTypes
- */
-function civimobileapi_civicrm_caseTypes(&$caseTypes) {
-  _civimobileapi_civix_civicrm_caseTypes($caseTypes);
-}
-
-/**
- * Implements hook_civicrm_angularModules().
- *
- * Generate a list of Angular modules.
- *
- * Note: This hook only runs in CiviCRM 4.5+. It may
- * use features only available in v4.6+.
- *
- * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_angularModules
- */
-function civimobileapi_civicrm_angularModules(&$angularModules) {
-  _civimobileapi_civix_civicrm_angularModules($angularModules);
-}
-
-/**
- * Implements hook_civicrm_alterSettingsFolders().
- *
- * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_alterSettingsFolders
- */
-function civimobileapi_civicrm_alterSettingsFolders(&$metaDataFolders = NULL) {
-  _civimobileapi_civix_civicrm_alterSettingsFolders($metaDataFolders);
 }
 
 /**
@@ -766,12 +672,14 @@ function civimobileapi_civicrm_alterContent(&$content, $context, $tplName, &$obj
       }
     }
     if ($tplName == "CRM/Event/Form/ManageEvent/EventInfo.tpl") {
-      $isEmptyChatGptSecretKey = empty(Civi::settings()->get('civimobile_openai_secret_key'));
-
-      $additionalInfo = '<a class="helpicon" href="#" onclick="CRM.help(ts(\'Autogenerate option\'), ts(\'Autogenerate option will give you opportunity to create Event description using extended AI functionality. Fill out required fields and press Autogenerate button. If you need, you can edit generated text in pop-up. If you are satisfied with result, save text and it will appear in your Event description\'))"></a>';
-      $buttonHtml = '<button id="generate-description" type="button" ' . ($isEmptyChatGptSecretKey ? 'disabled' : '') . '><i class="crm-i fa-spinner"></i> Autogenerate</button><span> </span>';
-
-      $content = str_replace('<label for="description">Complete Description</label>', $buttonHtml . $additionalInfo . '<label for="summary">Event Description</label>', $content);
+      if (CRM_Core_Permission::check('CiviMobile ChatGPT access')) {
+        $isEmptyChatGptSecretKey = empty(Civi::settings()->get('civimobile_openai_secret_key'));
+        
+        $additionalInfo = '<a class="helpicon" href="#" onclick="CRM.help(ts(\'Autogenerate option\'), ts(\'Autogenerate option will give you opportunity to create Event description using extended AI functionality. Fill out required fields and press Autogenerate button. If you need, you can edit generated text in pop-up. If you are satisfied with result, save text and it will appear in your Event description\'))"></a>';
+        $buttonHtml = '<button id="generate-description" type="button" ' . ($isEmptyChatGptSecretKey ? 'disabled' : '') . '><i class="crm-i fa-spinner"></i> Autogenerate</button><span> </span>';
+        
+        $content = str_replace('<label for="description">Complete Description</label>', $buttonHtml . $additionalInfo . '<label for="summary">Event Description</label>', $content);
+      }
 
       if (CRM_CiviMobileAPI_Utils_Agenda_AgendaConfig::isAgendaActiveForEvent($object->_id)) {
         $content = "<div class='status'>If you change the date, some event sessions may stop displaying.</div>" . $content;

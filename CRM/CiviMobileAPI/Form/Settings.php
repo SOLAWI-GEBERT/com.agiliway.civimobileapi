@@ -170,6 +170,7 @@ class CRM_CiviMobileAPI_Form_Settings extends CRM_Core_Form {
     $this->addElement('radio', 'civimobile_site_name_to_use', NULL, E::ts('Use custom site name'), 'custom_site_name');
     $this->addElement('text', 'civimobile_custom_site_name', E::ts('Site name'));
     $this->addElement('checkbox', 'civimobile_is_allow_public_info_api', E::ts('Show Public area'));
+    $this->addElement('checkbox', 'civimobile_is_allow_reset_password', E::ts('Show Reset password'));
     $this->addElement('checkbox', 'civimobile_is_showed_news', E::ts('Show News'));
     $this->addElement('text', 'civimobile_news_rss_feed_url', E::ts('News RSS feed URL'));
     $this->addElement('text', 'civimobile_firebase_key', E::ts('Firebase key'));
@@ -249,6 +250,9 @@ class CRM_CiviMobileAPI_Form_Settings extends CRM_Core_Form {
       if (!isset($params['civimobile_is_allow_public_info_api'])) {
         $params['civimobile_is_allow_public_info_api'] = 0;
       }
+      if (!isset($params['civimobile_is_allow_reset_password'])) {
+        $params['civimobile_is_allow_reset_password'] = 0;
+      }
       if (!isset($params['civimobile_push_notification_lifetime'])) {
         $params['civimobile_push_notification_lifetime'] = CRM_CiviMobileAPI_BAO_PushNotificationMessages::LIFE_TIME_IN_DAYS;
       }
@@ -266,6 +270,7 @@ class CRM_CiviMobileAPI_Form_Settings extends CRM_Core_Form {
       Civi::settings()->set('civimobile_site_name_to_use', $params['civimobile_site_name_to_use']);
       Civi::settings()->set('civimobile_custom_site_name', $params['civimobile_custom_site_name']);
       Civi::settings()->set('civimobile_is_allow_public_info_api', $params['civimobile_is_allow_public_info_api']);
+      Civi::settings()->set('civimobile_is_allow_reset_password', $params['civimobile_is_allow_reset_password']);
       Civi::settings()->set('civimobile_is_showed_news', $params['civimobile_is_showed_news']);
       Civi::settings()->set('civimobile_news_rss_feed_url', $params['civimobile_news_rss_feed_url']);
       Civi::settings()->set("civimobile_push_notification_lifetime", $params['civimobile_push_notification_lifetime']);
@@ -288,6 +293,7 @@ class CRM_CiviMobileAPI_Form_Settings extends CRM_Core_Form {
     $defaults['civimobile_site_name_to_use'] = (!empty(Civi::settings()->get('civimobile_site_name_to_use'))) ? Civi::settings()->get('civimobile_site_name_to_use') : 'cms_site_name';
     $defaults['civimobile_custom_site_name'] = Civi::settings()->get('civimobile_custom_site_name');
     $defaults['civimobile_is_allow_public_info_api'] = Civi::settings()->get('civimobile_is_allow_public_info_api');
+    $defaults['civimobile_is_allow_reset_password'] = Civi::settings()->get('civimobile_is_allow_reset_password');
     $defaults['civimobile_is_showed_news'] = Civi::settings()->get('civimobile_is_showed_news');
     $defaults['civimobile_news_rss_feed_url'] = CRM_CiviMobileAPI_Utils_Extension::newsRssFeedUrl();
     $defaults['civimobile_firebase_key'] = Civi::settings()->get('civimobile_firebase_key');
