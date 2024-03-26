@@ -136,6 +136,6 @@ class CRM_CiviMobileAPI_Utils_VersionController {
 
   private function __clone() {}
 
-  private function __wakeup() {}
+  public function __wakeup() {}
 
 }
