@@ -2,11 +2,11 @@
      class="ui-dialog ui-corner-all ui-widget ui-widget-content ui-front ui-dialog-buttons crm-container">
     <div class="ui-dialog-titlebar ui-corner-all ui-widget-header ui-helper-clearfix"
          id="description-generation-header">
-        <span class="ui-dialog-title">{ts domain=com.agiliway.civimobileapi}Generate description{/ts}</span>
+        <span class="ui-dialog-title">{ts domain="com.agiliway.civimobileapi"}Generate description{/ts}</span>
         <button type="button" class="ui-button ui-corner-all ui-widget ui-button-icon-only ui-dialog-titlebar-close"
                 id="generate-description-close-popup">
             <span class="ui-button-icon ui-icon fa-times"></span>
-            <span class="ui-button-icon-space"> </span>{ts domain=com.agiliway.civimobileapi}Close{/ts}
+            <span class="ui-button-icon-space"> </span>{ts domain="com.agiliway.civimobileapi"}Close{/ts}
         </button>
     </div>
     <div class="crm-container crm-form-block">
@@ -14,11 +14,11 @@
         <div>
             <label for="user-input-window"></label>
             <textarea rows="4" cols="60" id="user-input-window" class="crm-form-textarea"
-                      placeholder="{ts domain=com.agiliway.civimobileapi}Here you can add some editions. E.g: 'Add new date to the generated text'{/ts}"></textarea>
+                      placeholder="{ts domain="com.agiliway.civimobileapi"}Here you can add some editions. E.g: 'Add new date to the generated text'{/ts}"></textarea>
         </div>
         <div>
             <button type="button" class="ui-button ui-corner-all ui-widget" id="regenerate-description">
-                <span class="ui-button-icon-space"> </span> {ts domain=com.agiliway.civimobileapi}Generate{/ts}
+                <span class="ui-button-icon-space"> </span> {ts domain="com.agiliway.civimobileapi"}Generate{/ts}
             </button>
             <a class="helpicon" href="#"
                onclick="handleHelpOnClick()"></a>
@@ -28,11 +28,11 @@
         <div class="ui-dialog-buttonset">
             <button type="button" class="ui-button ui-corner-all ui-widget" id="save-description">
                 <span class="ui-button-icon ui-icon crm-i fa-check"></span><span class="ui-button-icon-space"> </span>
-                {ts domain=com.agiliway.civimobileapi}Save description{/ts}
+                {ts domain="com.agiliway.civimobileapi"}Save description{/ts}
             </button>
             <button type="button" class="ui-button ui-corner-all ui-widget" id="cancel-button">
                 <span class="ui-button-icon ui-icon crm-i fa-times"></span><span class="ui-button-icon-space"> </span>
-                {ts domain=com.agiliway.civimobileapi}Cancel{/ts}
+                {ts domain="com.agiliway.civimobileapi"}Cancel{/ts}
             </button>
         </div>
     </div>

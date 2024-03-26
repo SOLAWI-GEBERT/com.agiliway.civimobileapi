@@ -35,5 +35,11 @@ class CiviMobileGenerateEventDescription extends Generic\DAOEntity {
   public static function create($checkPermissions = False) {
     return (new Action\CiviMobileGenerateEventDescription\Create(__CLASS__, __FUNCTION__));
   }
+  
+  public static function permissions() {
+    return [
+      'create' => ['CiviMobile ChatGPT access', 'access CiviCRM']
+    ];
+  }
 
 }

@@ -72,6 +72,10 @@
   <p>News may also be present in the Public Area if Show News checkbox is enabled.{/ts}</p>
 {/htxt}
 
+{htxt id="is-allow-reset_password-help"}
+  <p>{ts}By checking the checkbox you will allow reset password functionality in the mobile application.{/ts}</p>
+{/htxt}
+
 {htxt id="push-notifications-messages-help-title"}
 {ts}Push notification Lifetime{/ts}
 {/htxt}
