@@ -464,7 +464,12 @@ function civimobileapi_civicrm_permission(&$permissionList) {
 
   $permissionList['CiviMobile backend access'] = [
     'label' => $permissionsPrefix . 'CiviMobile backend access',
-    'description' => E::ts("test"),
+    'description' => E::ts("Gives possibility to access CiviMobile without accessing web. Works in a pair with CiviCRM: access CiviCRM backend and API"),
+  ];
+  
+  $permissionList['CiviMobile ChatGPT access'] = [
+    'label' => $permissionsPrefix . 'CiviMobile ChatGPT access',
+    'description' => E::ts("Allows to send requests to ChatGPT"),
   ];
 
 }
