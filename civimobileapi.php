@@ -194,7 +194,7 @@ function civimobileapi_civicrm_pageRun(&$page) {
 
   if ($pageName == 'CRM_Event_Page_ManageEvent') {
     $smarty = CRM_Core_Smarty::singleton();
-    foreach ($smarty->_tpl_vars["rows"] as $key => &$row) {
+    foreach ($smarty->get_template_vars()["rows"] as $key => &$row) {
       if ($key == 'tab') {
         continue;
       }
