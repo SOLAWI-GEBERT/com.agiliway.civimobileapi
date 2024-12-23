@@ -89,10 +89,7 @@ class CRM_CiviMobileAPI_Install_Entity_CustomGroup extends CRM_CiviMobileAPI_Ins
    * @param $entityId
    */
   protected function disable($entityId) {
-    \Civi\Api4\CustomGroup::update()
-      ->addValue('is_active', 0)
-      ->addWhere('id', '=', $entityId)
-      ->execute();
+    CRM_Core_BAO_CustomGroup::setIsActive((int) $entityId, 0);
   }
 
   /**
@@ -101,10 +98,7 @@ class CRM_CiviMobileAPI_Install_Entity_CustomGroup extends CRM_CiviMobileAPI_Ins
    * @param $entityId
    */
   protected function enable($entityId) {
-    \Civi\Api4\CustomGroup::update()
-      ->addValue('is_active', 1)
-      ->addWhere('id', '=', $entityId)
-      ->execute();
+    CRM_Core_BAO_CustomGroup::setIsActive((int) $entityId, 1);
   }
 
 }
