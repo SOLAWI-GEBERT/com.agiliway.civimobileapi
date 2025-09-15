@@ -32,7 +32,7 @@ return [
         'run_frequency' => 'Hourly',
         'name' => 'Notify all participants that event is going to start',
         'description' => E::ts('Notify all participants that event is going to start'),
-        'api_entity' => 'PushNotificationEventReminder',
+        'api_entity' => 'CiviMobileEventPushNotification',
         'api_action' => 'send',
         'is_active' => TRUE,
       ],
