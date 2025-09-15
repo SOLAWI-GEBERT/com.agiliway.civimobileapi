@@ -20,8 +20,9 @@ class ActivityPushNotification extends BasePushNotification {
 
     $this->actionText = [
       'create' => '%display_name ' . E::ts('has created activity.'),
-      'edit' => '%display_name '. E::ts('has edited activity.'),
-      'delete' => '%display_name ' . E::ts('has deleted activity.')
+      'edit' => '%display_name ' . E::ts('has edited activity.'),
+      'delete' => '%display_name ' . E::ts('has deleted activity.'),
+      'deleteInCase' => '%display_name ' . E::ts('has deleted activity in case.'),
     ];
   }
 
@@ -38,7 +39,7 @@ class ActivityPushNotification extends BasePushNotification {
       return;
     }
 
-    if (CRM_CiviMobileAPI_Utils_Activity::isActivityInCase($this->id)) {
+    if (CRM_CiviMobileAPI_Utils_Activity::getCaseIdByActivity($this->id)) {
       return;
     }
   
@@ -142,21 +143,26 @@ class ActivityPushNotification extends BasePushNotification {
     if (!empty($this->entityInstance->case_id)) {
       return;
     }
-    
-    if (CRM_CiviMobileAPI_Utils_Activity::isActivityInCase($this->id)) {
-      return;
-    }
-    
+
+    $caseId = CRM_CiviMobileAPI_Utils_Activity::getCaseIdByActivity($this->id);
+
     $contacts = $this->getContacts();
-    $message = $this->getMessage();
     $title = $this->getTitle();
-    
+
+    if ($caseId) {
+      $this->action = 'deleteInCase';
+      $this->entity = 'Case';
+      $this->id = $caseId;
+    }
+
+    $message = $this->getMessage();
+
     $data = [
       'entity' => $this->entity,
-      'id' => $this->id,
+      'id' => strval($this->id),
       'body' => $message
     ];
-    
+
     $isContactExist = isset($contacts) && !empty($contacts) && !empty($title);
     
     if (!$isContactExist) {
@@ -166,7 +172,11 @@ class ActivityPushNotification extends BasePushNotification {
     /**
      * Delete action
      */
-    if ($this->action == 'delete') {
+    if ($this->action == 'delete' || $this->action == 'deleteInCase') {
+      if (!$caseId) {
+        $data['entity'] .= 'Delete';
+      }
+
       PushNotificationSender::send($title, $message, $contacts, $data);
     }
   }
