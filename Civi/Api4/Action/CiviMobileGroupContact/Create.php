@@ -2,7 +2,6 @@
 
 namespace Civi\Api4\Action\CiviMobileGroupContact;
 
-use API_Exception;
 use Civi\Api4\Generic\BasicCreateAction;
 use Civi\Api4\Generic\Result;
 use CRM_Contact_BAO_GroupContact;
@@ -13,7 +12,6 @@ class Create extends BasicCreateAction {
    * @param Result $result
    *
    * @return Result
-   * @throws API_Exception
    */
   public function _run(Result $result) {
     $values = $this->getValues();
