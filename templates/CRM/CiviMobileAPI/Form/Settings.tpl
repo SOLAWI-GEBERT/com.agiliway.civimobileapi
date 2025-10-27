@@ -241,6 +241,27 @@
                 </td>
             </tr>
 
+            {if $form.civimobile_push_notification_reminder_before_task_due}
+                <tr class="crm-group-form-block-reminder">
+                    <td class="label">
+                        {$form.civimobile_push_notification_reminder_before_task_due.label}
+                        {help id="reminder-before-due-help"}
+                    </td>
+                    <td>
+                        <div class="crm-reminder-inline">
+                            <label>{ts}Days{/ts}</label>
+                            {$form.civimobile_push_notification_reminder_before_task_due.days.html}
+
+                            <label>{ts}Hours{/ts}</label>
+                            {$form.civimobile_push_notification_reminder_before_task_due.hours.html}
+
+                            <label>{ts}Minutes{/ts}</label>
+                            {$form.civimobile_push_notification_reminder_before_task_due.minutes.html}
+                        </div>
+                    </td>
+                </tr>
+            {/if}
+
             </tbody>
         </table>
     </div>
