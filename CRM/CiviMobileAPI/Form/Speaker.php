@@ -179,19 +179,19 @@ class CRM_CiviMobileAPI_Form_Speaker extends CRM_Core_Form {
     $contactFields = CRM_Contact_DAO_Contact::fields();
 
     if (strlen($values['first_name']) > $contactFields['first_name']['maxlength']) {
-      $errors['first_name'] = E::ts('Title length cannot be more than %1 characters.', array(
+      $errors['first_name'] = E::ts('Title length cannot be more than %1 characters.', [
         1 => $contactFields['first_name']['maxlength'],
-      ));
+      ]);
     }
     if (strlen($values['last_name']) > $contactFields['last_name']['maxlength']) {
-      $errors['last_name'] = E::ts('Title length cannot be more than %1 characters.', array(
+      $errors['last_name'] = E::ts('Title length cannot be more than %1 characters.', [
         1 => $contactFields['last_name']['maxlength'] ,
-      ));
+      ]);
     }
     if (strlen($values['job_title']) > $contactFields['job_title']['maxlength']) {
-      $errors['job_title'] = E::ts('Title length cannot be more than %1 characters.', array(
+      $errors['job_title'] = E::ts('Title length cannot be more than %1 characters.', [
         1 => $contactFields['job_title']['maxlength'] ,
-      ));
+      ]);
     }
 
     return empty($errors) ? TRUE : $errors;
