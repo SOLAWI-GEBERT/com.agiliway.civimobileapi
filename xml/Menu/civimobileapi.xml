@@ -100,11 +100,13 @@
         <path>civicrm/civimobile/ajax/event-sessions</path>
         <page_callback>CRM_CiviMobileAPI_Page_AJAX_Agenda::getEventSessions</page_callback>
         <access_arguments>view Agenda</access_arguments>
+        <is_ajax>true</is_ajax>
     </item>
     <item>
         <path>civicrm/civimobile/ajax/event-speakers</path>
         <page_callback>CRM_CiviMobileAPI_Page_AJAX_Agenda::getEventSpeakers</page_callback>
         <access_arguments>view Agenda</access_arguments>
+        <is_ajax>true</is_ajax>
     </item>
     <item>
         <path>civicrm/civimobile/event/speaker</path>
