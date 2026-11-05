@@ -48,7 +48,7 @@ function civicrm_api3_civi_mobile_case_create($params) {
     $params['reset_date_time'] = $params['start_date'];
 
     $form->_caseId = $params['case_id'] = $caseObj->id;
-    $form->case_type = $params['case_type'] = CRM_Core_DAO::getFieldValue('CRM_Case_DAO_CaseType', $params['case_type_id'], 'name', 'id');;
+    $form->case_type = $params['case_type'] = CRM_Core_DAO::getFieldValue('CRM_Case_DAO_CaseType', $params['case_type_id'], 'name', 'id');
     $form->_allowMultiClient = true;
 
     CRM_CiviMobileAPI_Utils_CreateCase::runCreateCase($form, $params);
