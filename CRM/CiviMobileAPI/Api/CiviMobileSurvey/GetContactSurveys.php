@@ -44,7 +44,7 @@ class CRM_CiviMobileAPI_Api_CiviMobileSurvey_GetContactSurveys extends CRM_CiviM
           'is_deleted' => 0,
         ]);
 
-        $survey['is_signed'] = (int) (boolean) $activities['count'];
+        $survey['is_signed'] = (int) (bool) $activities['count'];
 
         if (!is_null($this->validParams['is_signed'])
           && ((!$survey['is_signed'] && $this->validParams['is_signed']) || ($survey['is_signed'] && !$this->validParams['is_signed']))
