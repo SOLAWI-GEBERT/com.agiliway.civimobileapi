@@ -32,7 +32,7 @@ function civicrm_api3_civi_mobile_case_create($params) {
   $params['id'] = $params['case_id'];
 
   if (empty($params['id'])) {
-    $caseObj = CRM_Case_BAO_Case::create($params);
+    $caseObj = CRM_Case_BAO_Case::writeRecord($params);
 
     civicrm_api3('Case', 'create', [
       'id' => $caseObj->id,
