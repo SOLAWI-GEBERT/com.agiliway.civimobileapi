@@ -166,7 +166,7 @@ class CRM_CiviMobileAPI_Utils_RestPath {
    * @return string
    */
   private function getJoomlaAbsoluteUrl() {
-    return JUri::root() . substr($this->getJoomlaRestPath(), 1);
+    return \Joomla\CMS\Uri\Uri::root() . substr($this->getJoomlaRestPath(), 1);
   }
 
   /**

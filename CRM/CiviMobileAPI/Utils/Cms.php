@@ -16,7 +16,7 @@ class CRM_CiviMobileAPI_Utils_Cms {
     if ($currentCMS == CRM_CiviMobileAPI_Utils_CmsUser::CMS_WORDPRESS) {
       return get_bloginfo('name');
     } elseif ($currentCMS == CRM_CiviMobileAPI_Utils_CmsUser::CMS_JOOMLA) {
-      return JFactory::getConfig()->get('sitename');
+      return \Joomla\CMS\Factory::getContainer()->get('config')->get('sitename');
     } elseif ($currentCMS == CRM_CiviMobileAPI_Utils_CmsUser::CMS_DRUPAL6 || $currentCMS == CRM_CiviMobileAPI_Utils_CmsUser::CMS_DRUPAL7) {
       return variable_get('site_name', '');
     } elseif ($currentCMS == CRM_CiviMobileAPI_Utils_CmsUser::CMS_DRUPAL8) {

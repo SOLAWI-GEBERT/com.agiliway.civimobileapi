@@ -72,7 +72,7 @@ class CRM_CiviMobileAPI_Api_CiviMobileCmsRegistration_Create extends CRM_CiviMob
     }
 
     if ($currentCMS == CRM_CiviMobileAPI_Utils_CmsUser::CMS_JOOMLA) {
-      $uParams = JComponentHelper::getParams('com_users');
+      $uParams = \Joomla\CMS\Component\ComponentHelper::getParams('com_users');
       switch ($uParams->get('useractivation')) {
         case 1:
           $message = 'You must to check your email to verify your account.';

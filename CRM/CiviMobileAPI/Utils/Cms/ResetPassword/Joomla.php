@@ -37,7 +37,7 @@ class CRM_CiviMobileAPI_Utils_Cms_ResetPassword_Joomla {
       $user->activation = $hashedToken;
       $user->save();
       
-      $link = JUri::base() . 'index.php?option=com_users&view=reset&layout=confirm&id=' . $user->id . '&token=' . $token;
+      $link = \Joomla\CMS\Uri\Uri::base() . 'index.php?option=com_users&view=reset&layout=confirm&id=' . $user->id . '&token=' . $token;
       $fixedLink = str_replace('administrator/', '', $link);
       $cmsVersion = CRM_CiviMobileAPI_Utils_Cms::getCMSVersion();
       
